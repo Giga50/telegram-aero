@@ -1,9 +1,11 @@
+
 {
-  "name": "mytg",
-  "version": "3.0.0",
+  "name": "telegram-aero",
+  "version": "1.0.0",
   "private": true,
+  "type": "module",
   "scripts": {
-    "dev": "vite",
+    "dev": "vite --host 0.0.0.0",
     "build": "vite build",
     "start": "node server.js"
   },
@@ -11,12 +13,14 @@
     "node": ">=20"
   },
   "dependencies": {
-    "@supabase/supabase-js": "^2.120.0",
-    "@telegram-apps/telegram-ui": "^2.1.8",
-    "@vitejs/plugin-react": "^4.3.4",
+    "@supabase/supabase-js": "^2.49.1",
+    "express": "^4.21.2",
     "react": "^18.3.1",
     "react-dom": "^18.3.1",
-    "vite": "^5.4.11",
     "ws": "^8.18.0"
+  },
+  "devDependencies": {
+    "@vitejs/plugin-react": "^4.3.4",
+    "vite": "^5.4.11"
   }
 }
