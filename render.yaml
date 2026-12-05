@@ -1,20 +1,23 @@
+
 services:
   - type: web
     name: telegram-aero
     runtime: node
     plan: free
+    region: frankfurt
     buildCommand: npm install && npm run build
     startCommand: npm start
-    healthCheckPath: /healthz
+    healthCheckPath: /health
+    autoDeploy: true
     envVars:
       - key: NODE_VERSION
-        value: 22
-      # publishable-ключ публичный по дизайну; service_role / secret-ключ сюда НЕ добавляем
+        value: "22"
       - key: SUPABASE_URL
         value: https://hjtadtefnxctftfhvuxd.supabase.co
       - key: SUPABASE_PUBLISHABLE_KEY
-        value: sb_publishable_ecT7k5o2qBDcZ0gi0JBkyw__SG149hJ
+        sync: false
       - key: VITE_SUPABASE_URL
         value: https://hjtadtefnxctftfhvuxd.supabase.co
       - key: VITE_SUPABASE_PUBLISHABLE_KEY
-        value: sb_publishable_ecT7k5o2qBDcZ0gi0JBkyw__SG149hJ
+        sync: false
+        
